@@ -577,61 +577,61 @@ class TranspondersList(Screen):
 class SignalFinderMultistreamT2MI(ConfigListScreen, Screen):
 	if isHD():
 		skin = """
-			<screen position="center,center" size="1200,635" title="Signal finder" >
-				<widget name="pos" position="10,10" size="210,25" font="Regular;22" halign="right" transparent="1" />
-				<widget name="status" position="230,10" size="370,25" font="Regular;22" halign="left" foregroundColor="#f8f711" transparent="1" />
-				<widget source="Frontend" render="Progress" pixmap="/usr/lib/enigma2/python/Plugins/SystemPlugins/Signalfinder/image/bar_big.png" position="140,40" size="1000,50" borderColor="#00808888">
+			<screen position="center,center" size="1200,635" title="Signal finder" backgroundColor="#ff0c0d12" foregroundColor="#d8d9e2">
+				<widget name="pos" position="10,10" size="210,25" font="Regular;22" halign="right" foregroundColor="#a5a7b3" transparent="1" />
+				<widget name="status" position="230,10" size="370,25" font="Regular;22" halign="left" foregroundColor="#9698a5" transparent="1" />
+				<widget source="Frontend" render="Progress" position="140,40" size="1000,50" foregroundColor="#8878ff" backgroundColor="#292a33" borderColor="#393a45">
 					<convert type="FrontendInfo">SNR</convert>
 				</widget>
-				<eLabel text="SNR:" position="145,50" size="100,35" backgroundColor="#00666666" transparent="1" font="Regular;35" />
-				<widget source="Frontend" render="Label" position="910,50" size="225,35" halign="right" transparent="1" font="Regular;35">
+				<eLabel text="SNR:" position="145,50" size="100,35" foregroundColor="#a5a7b3" transparent="1" font="Regular;35" />
+				<widget source="Frontend" render="Label" position="910,50" size="225,35" halign="right" foregroundColor="#e2e3eb" transparent="1" font="Regular;35">
 					<convert type="FrontendInfo">SNR</convert>
 				</widget>
-				<widget source="Frontend" render="Progress" pixmap="/usr/lib/enigma2/python/Plugins/SystemPlugins/Signalfinder/image/bar_agc.png" position="140,100" size="1000,50" borderColor="#00808888">
+				<widget source="Frontend" render="Progress" position="140,100" size="1000,50" foregroundColor="#8878ff" backgroundColor="#292a33" borderColor="#393a45">
 					<convert type="FrontendInfo">AGC</convert>
 				</widget>
-				<eLabel text="AGC:" position="145,110" size="100,35" backgroundColor="#00666666" transparent="1" font="Regular;35" />
-				<widget source="Frontend" render="Label" position="910,110" size="225,35" halign="right" transparent="1" font="Regular;35">
+				<eLabel text="AGC:" position="145,110" size="100,35" foregroundColor="#a5a7b3" transparent="1" font="Regular;35" />
+				<widget source="Frontend" render="Label" position="910,110" size="225,35" halign="right" foregroundColor="#e2e3eb" transparent="1" font="Regular;35">
 					<convert type="FrontendInfo">AGC</convert>
 				</widget>
-				<widget source="Frontend" render="Progress" pixmap="/usr/lib/enigma2/python/Plugins/SystemPlugins/Signalfinder/image/bar_ber.png" position="140,160" size="1000,50" borderColor="#00808888">
+				<widget source="Frontend" render="Progress" position="140,160" size="1000,50" foregroundColor="#8878ff" backgroundColor="#292a33" borderColor="#393a45">
 					<convert type="FrontendInfo">BER</convert>
 				</widget>
-				<eLabel text="BER:" position="145,170" size="100,35" backgroundColor="#00666666"  transparent="1" font="Regular;35" />
-				<widget source="Frontend" render="Label" position="910,170" size="225,35" halign="right" transparent="1" font="Regular;35">
+				<eLabel text="BER:" position="145,170" size="100,35" foregroundColor="#a5a7b3" transparent="1" font="Regular;35" />
+				<widget source="Frontend" render="Label" position="910,170" size="225,35" halign="right" foregroundColor="#e2e3eb" transparent="1" font="Regular;35">
 					<convert type="FrontendInfo">BER</convert>
 				</widget>
-				<eLabel text="SNR:" position="140,225" size="120,20" backgroundColor="#00666666" transparent="1" zPosition="5" font="Regular;18" />
-				<widget source="Frontend" render="Label" position="140,245" size="310,75" font="Regular;72" halign="left" backgroundColor="#00666666" transparent="1">
+				<eLabel text="SNR:" position="140,225" size="120,20" foregroundColor="#a5a7b3" backgroundColor="#ff17181f" transparent="1" zPosition="5" font="Regular;18" />
+				<widget source="Frontend" render="Label" position="140,245" size="310,75" font="Regular;72" halign="left" foregroundColor="#e2e3eb" backgroundColor="#ff17181f" transparent="1">
 					<convert type="FrontendInfo">SNRdB</convert>
 				</widget>
-				<eLabel text="AGC:" position="140,325" size="120,20" backgroundColor="#00666666" transparent="1" zPosition="5" font="Regular;18" />
-				<widget source="Frontend" render="Label" position="140,345" size="310,75" backgroundColor="#00666666" transparent="1" font="Regular;72" halign="left">
+				<eLabel text="AGC:" position="140,325" size="120,20" foregroundColor="#a5a7b3" backgroundColor="#ff17181f" transparent="1" zPosition="5" font="Regular;18" />
+				<widget source="Frontend" render="Label" position="140,345" size="310,75" foregroundColor="#e2e3eb" backgroundColor="#ff17181f" transparent="1" font="Regular;72" halign="left">
 					<convert type="FrontendInfo">AGC</convert>
 				</widget>
-				<eLabel text="BER:" position="140,425" size="120,20" backgroundColor="#00666666" transparent="1" zPosition="5" font="Regular;18" />
-				<widget source="Frontend" render="Label" position="140,445" size="310,75" font="Regular;72" halign="left" backgroundColor="#00666666" transparent="1">
+				<eLabel text="BER:" position="140,425" size="120,20" foregroundColor="#a5a7b3" backgroundColor="#ff17181f" transparent="1" zPosition="5" font="Regular;18" />
+				<widget source="Frontend" render="Label" position="140,445" size="310,75" font="Regular;72" halign="left" foregroundColor="#e2e3eb" backgroundColor="#ff17181f" transparent="1">
 					<convert type="FrontendInfo">BER</convert>
 				</widget>
-				<widget text="LOCK" source="Frontend" render="FixedLabel" position="140,525" size="310,90" font="Regular;72" halign="left" foregroundColor="#00389416" backgroundColor="#00666666" transparent="1" >
+				<widget text="LOCK" source="Frontend" render="FixedLabel" position="140,525" size="310,90" font="Regular;72" halign="left" foregroundColor="#21c99a" backgroundColor="#ff17181f" transparent="1" >
 					<convert type="FrontendInfo">LOCK</convert>
 					<convert type="ConditionalShowHide" />
 				</widget>
-				<widget name="config" position="420,225" size="720,396" transparent="1" scrollbarMode="showOnDemand" itemHeight="36" font="Regular;24" />
-				<widget name="introduction" position="540,10" size="600,30"  zPosition="1" transparent="1" foregroundColor="#f8f711" font="Regular;22" />
-				<widget name="Cancel" position="200,610" size="250,28" foregroundColor="#00ff2525" zPosition="1" transparent="1" font="Regular;24" />
-				<widget name="Scan" position="750,610" size="250,28" foregroundColor="#00389416" zPosition="1" transparent="1" font="Regular;24" />
+				<widget name="config" position="420,225" size="720,396" backgroundColor="#ff15161c" foregroundColor="#d8d9e2" selectionBackgroundColor="#353544" selectionForegroundColor="#ffffff" scrollbarMode="showOnDemand" itemHeight="36" font="Regular;24" />
+				<widget name="introduction" position="540,10" size="600,30" zPosition="1" transparent="1" foregroundColor="#a5a7b3" font="Regular;22" />
+				<widget name="Cancel" position="200,610" size="250,28" foregroundColor="#a5a7b3" zPosition="1" transparent="1" font="Regular;24" />
+				<widget name="Scan" position="750,610" size="250,28" foregroundColor="#8878ff" zPosition="1" transparent="1" font="Regular;24" />
 			</screen>"""
 	else:
 		skin = """
-			<screen position="center,center" size="1020,900" title="Signal finder">
-				<widget name="pos" position="20,5" size="300,33" font="Regular; 26" halign="right" transparent="1" />
-				<widget name="status" position="325,5" size="650,33" font="Regular; 26" halign="left" foregroundColor="#f8f711" transparent="1" />
+			<screen position="center,center" size="1020,900" title="Signal finder" backgroundColor="#ff0c0d12" foregroundColor="#d8d9e2">
+				<widget name="pos" position="20,5" size="300,33" font="Regular; 26" halign="right" foregroundColor="#a5a7b3" transparent="1" />
+				<widget name="status" position="325,5" size="650,33" font="Regular; 26" halign="left" foregroundColor="#9698a5" transparent="1" />
 				<widget source="Frontend" render="Label" position="255,45" zPosition="2" size="130,125" font="Regular; 35" halign="center" valign="center" transparent="1">
 					<convert type="FrontendInfo">SNRdB</convert>
 				</widget>
 				<eLabel name="snr" text="SNR:" position="455,45" size="100,35" font="Regular; 30" halign="right" transparent="1" />
-				<widget source="Frontend" render="Progress" position="565,55" size="278,30" pixmap="skin_default/bar_snr.png" borderColor="uncccccc">
+				<widget source="Frontend" render="Progress" position="565,55" size="278,30" foregroundColor="#8878ff" backgroundColor="#292a33" borderColor="#393a45">
 					<convert type="FrontendInfo">SNR</convert>
 				</widget>
 				<widget source="Frontend" render="Label" position="850,45" size="80,35" font="Regular; 26">
@@ -647,23 +647,23 @@ class SignalFinderMultistreamT2MI(ConfigListScreen, Screen):
 					<convert type="ConditionalShowHide">Invert</convert>
 				</widget>
 				<eLabel name="agc" text="AGC:" position="455,90" size="100,35" font="Regular; 30" halign="right" transparent="1" />
-				<widget source="Frontend" render="Progress" position="565,100" size="278,30" pixmap="skin_default/bar_snr.png" borderColor="uncccccc">
+				<widget source="Frontend" render="Progress" position="565,100" size="278,30" foregroundColor="#21c99a" backgroundColor="#292a33" borderColor="#393a45">
 					<convert type="FrontendInfo">AGC</convert>
 				</widget>
 				<widget source="Frontend" render="Label" position="850,90" size="80,35" font="Regular; 26">
 					<convert type="FrontendInfo">AGC</convert>
 				</widget>
 				<eLabel name="ber" text="BER:" position="455,135" size="100,35" font="Regular; 30" halign="right" transparent="1" />
-				<widget source="Frontend" render="Progress" position="565,145" size="278,30" pixmap="skin_default/bar_ber.png" borderColor="uncccccc">
+				<widget source="Frontend" render="Progress" position="565,145" size="278,30" foregroundColor="#8878ff" backgroundColor="#292a33" borderColor="#393a45">
 					<convert type="FrontendInfo">BER</convert>
 				</widget>
 				<widget source="Frontend" render="Label" position="850,135" size="80,35" font="Regular; 26">
 					<convert type="FrontendInfo">BER</convert>
 				</widget>
-				<widget name="config" position="20,195" size="970,550" scrollbarMode="showOnDemand" transparent="1" itemHeight="50" font="Regular; 38" />
-				<widget name="introduction" position="20,763" size="970,48" font="Regular; 36" halign="center" foregroundColor="#f8f711" valign="center" />
-				<widget name="Cancel" position="85,830" size="250,38" foregroundColor="#ff2525" zPosition="1" transparent="1" font="Regular; 28" halign="center" />
-				<widget name="Scan" position="710,830" size="250,38" foregroundColor="green" zPosition="1" transparent="1" font="Regular; 28" halign="center" />
+				<widget name="config" position="20,195" size="970,550" backgroundColor="#ff15161c" foregroundColor="#d8d9e2" selectionBackgroundColor="#353544" selectionForegroundColor="#ffffff" scrollbarMode="showOnDemand" itemHeight="50" font="Regular; 38" />
+				<widget name="introduction" position="20,763" size="970,48" font="Regular; 36" halign="center" foregroundColor="#a5a7b3" valign="center" />
+				<widget name="Cancel" position="85,830" size="250,38" foregroundColor="#a5a7b3" zPosition="1" transparent="1" font="Regular; 28" halign="center" />
+				<widget name="Scan" position="710,830" size="250,38" foregroundColor="#8878ff" zPosition="1" transparent="1" font="Regular; 28" halign="center" />
 			</screen>"""
 
 	def __init__(self, session):
@@ -1864,61 +1864,61 @@ class SignalFinderMultistreamT2MI(ConfigListScreen, Screen):
 class SignalFinderMultistream(ConfigListScreen, Screen):
 	if isHD():
 		skin = """
-			<screen position="center,center" size="1200,635" title="Signal finder" >
-				<widget name="pos" position="10,10" size="210,25" font="Regular;22" halign="right" transparent="1" />
-				<widget name="status" position="230,10" size="370,25" font="Regular;22" halign="left" foregroundColor="#f8f711" transparent="1" />
-				<widget source="Frontend" render="Progress" pixmap="/usr/lib/enigma2/python/Plugins/SystemPlugins/Signalfinder/image/bar_big.png" position="140,40" size="1000,50" borderColor="#00808888">
+			<screen position="center,center" size="1200,635" title="Signal finder" backgroundColor="#ff0c0d12" foregroundColor="#d8d9e2">
+				<widget name="pos" position="10,10" size="210,25" font="Regular;22" halign="right" foregroundColor="#a5a7b3" transparent="1" />
+				<widget name="status" position="230,10" size="370,25" font="Regular;22" halign="left" foregroundColor="#9698a5" transparent="1" />
+				<widget source="Frontend" render="Progress" position="140,40" size="1000,50" foregroundColor="#8878ff" backgroundColor="#292a33" borderColor="#393a45">
 					<convert type="FrontendInfo">SNR</convert>
 				</widget>
-				<eLabel text="SNR:" position="145,50" size="100,35" backgroundColor="#00666666" transparent="1" font="Regular;35" />
-				<widget source="Frontend" render="Label" position="910,50" size="225,35" halign="right" transparent="1" font="Regular;35">
+				<eLabel text="SNR:" position="145,50" size="100,35" foregroundColor="#a5a7b3" transparent="1" font="Regular;35" />
+				<widget source="Frontend" render="Label" position="910,50" size="225,35" halign="right" foregroundColor="#e2e3eb" transparent="1" font="Regular;35">
 					<convert type="FrontendInfo">SNR</convert>
 				</widget>
-				<widget source="Frontend" render="Progress" pixmap="/usr/lib/enigma2/python/Plugins/SystemPlugins/Signalfinder/image/bar_agc.png" position="140,100" size="1000,50" borderColor="#00808888">
+				<widget source="Frontend" render="Progress" position="140,100" size="1000,50" foregroundColor="#8878ff" backgroundColor="#292a33" borderColor="#393a45">
 					<convert type="FrontendInfo">AGC</convert>
 				</widget>
-				<eLabel text="AGC:" position="145,110" size="100,35" backgroundColor="#00666666" transparent="1" font="Regular;35" />
-				<widget source="Frontend" render="Label" position="910,110" size="225,35" halign="right" transparent="1" font="Regular;35">
+				<eLabel text="AGC:" position="145,110" size="100,35" foregroundColor="#a5a7b3" transparent="1" font="Regular;35" />
+				<widget source="Frontend" render="Label" position="910,110" size="225,35" halign="right" foregroundColor="#e2e3eb" transparent="1" font="Regular;35">
 					<convert type="FrontendInfo">AGC</convert>
 				</widget>
-				<widget source="Frontend" render="Progress" pixmap="/usr/lib/enigma2/python/Plugins/SystemPlugins/Signalfinder/image/bar_ber.png" position="140,160" size="1000,50" borderColor="#00808888">
+				<widget source="Frontend" render="Progress" position="140,160" size="1000,50" foregroundColor="#8878ff" backgroundColor="#292a33" borderColor="#393a45">
 					<convert type="FrontendInfo">BER</convert>
 				</widget>
-				<eLabel text="BER:" position="145,170" size="100,35" backgroundColor="#00666666"  transparent="1" font="Regular;35" />
-				<widget source="Frontend" render="Label" position="910,170" size="225,35" halign="right" transparent="1" font="Regular;35">
+				<eLabel text="BER:" position="145,170" size="100,35" foregroundColor="#a5a7b3" transparent="1" font="Regular;35" />
+				<widget source="Frontend" render="Label" position="910,170" size="225,35" halign="right" foregroundColor="#e2e3eb" transparent="1" font="Regular;35">
 					<convert type="FrontendInfo">BER</convert>
 				</widget>
-				<eLabel text="SNR:" position="140,225" size="120,20" backgroundColor="#00666666" transparent="1" zPosition="5" font="Regular;18" />
-				<widget source="Frontend" render="Label" position="140,245" size="310,75" font="Regular;72" halign="left" backgroundColor="#00666666" transparent="1">
+				<eLabel text="SNR:" position="140,225" size="120,20" foregroundColor="#a5a7b3" backgroundColor="#ff17181f" transparent="1" zPosition="5" font="Regular;18" />
+				<widget source="Frontend" render="Label" position="140,245" size="310,75" font="Regular;72" halign="left" foregroundColor="#e2e3eb" backgroundColor="#ff17181f" transparent="1">
 					<convert type="FrontendInfo">SNRdB</convert>
 				</widget>
-				<eLabel text="AGC:" position="140,325" size="120,20" backgroundColor="#00666666" transparent="1" zPosition="5" font="Regular;18" />
-				<widget source="Frontend" render="Label" position="140,345" size="310,75" backgroundColor="#00666666" transparent="1" font="Regular;72" halign="left">
+				<eLabel text="AGC:" position="140,325" size="120,20" foregroundColor="#a5a7b3" backgroundColor="#ff17181f" transparent="1" zPosition="5" font="Regular;18" />
+				<widget source="Frontend" render="Label" position="140,345" size="310,75" foregroundColor="#e2e3eb" backgroundColor="#ff17181f" transparent="1" font="Regular;72" halign="left">
 					<convert type="FrontendInfo">AGC</convert>
 				</widget>
-				<eLabel text="BER:" position="140,425" size="120,20" backgroundColor="#00666666" transparent="1" zPosition="5" font="Regular;18" />
-				<widget source="Frontend" render="Label" position="140,445" size="310,75" font="Regular;72" halign="left" backgroundColor="#00666666" transparent="1">
+				<eLabel text="BER:" position="140,425" size="120,20" foregroundColor="#a5a7b3" backgroundColor="#ff17181f" transparent="1" zPosition="5" font="Regular;18" />
+				<widget source="Frontend" render="Label" position="140,445" size="310,75" font="Regular;72" halign="left" foregroundColor="#e2e3eb" backgroundColor="#ff17181f" transparent="1">
 					<convert type="FrontendInfo">BER</convert>
 				</widget>
-				<widget text="LOCK" source="Frontend" render="FixedLabel" position="140,525" size="310,90" font="Regular;72" halign="left" foregroundColor="#00389416" backgroundColor="#00666666" transparent="1" >
+				<widget text="LOCK" source="Frontend" render="FixedLabel" position="140,525" size="310,90" font="Regular;72" halign="left" foregroundColor="#21c99a" backgroundColor="#ff17181f" transparent="1" >
 					<convert type="FrontendInfo">LOCK</convert>
 					<convert type="ConditionalShowHide" />
 				</widget>
-				<widget name="config" position="420,225" size="720,396" transparent="1" scrollbarMode="showOnDemand" itemHeight="36" font="Regular;24" />
-				<widget name="introduction" position="540,10" size="600,30"  zPosition="1" transparent="1" foregroundColor="#f8f711" font="Regular;22" />
-				<widget name="Cancel" position="200,610" size="250,28" foregroundColor="#00ff2525" zPosition="1" transparent="1" font="Regular;24" />
-				<widget name="Scan" position="750,610" size="250,28" foregroundColor="#00389416" zPosition="1" transparent="1" font="Regular;24" />
+				<widget name="config" position="420,225" size="720,396" backgroundColor="#ff15161c" foregroundColor="#d8d9e2" selectionBackgroundColor="#353544" selectionForegroundColor="#ffffff" scrollbarMode="showOnDemand" itemHeight="36" font="Regular;24" />
+				<widget name="introduction" position="540,10" size="600,30" zPosition="1" transparent="1" foregroundColor="#a5a7b3" font="Regular;22" />
+				<widget name="Cancel" position="200,610" size="250,28" foregroundColor="#a5a7b3" zPosition="1" transparent="1" font="Regular;24" />
+				<widget name="Scan" position="750,610" size="250,28" foregroundColor="#8878ff" zPosition="1" transparent="1" font="Regular;24" />
 			</screen>"""
 	else:
 		skin = """
-  <screen position="center,center" size="1020,900" title="Signal finder">
-    <widget name="pos" position="20,5" size="300,33" font="Regular; 26" halign="right" transparent="1" />
-    <widget name="status" position="325,5" size="650,33" font="Regular; 26" halign="left" foregroundColor="#f8f711" transparent="1" />
+  <screen position="center,center" size="1020,900" title="Signal finder" backgroundColor="#ff0c0d12" foregroundColor="#d8d9e2">
+    <widget name="pos" position="20,5" size="300,33" font="Regular; 26" halign="right" foregroundColor="#a5a7b3" transparent="1" />
+    <widget name="status" position="325,5" size="650,33" font="Regular; 26" halign="left" foregroundColor="#9698a5" transparent="1" />
     <widget source="Frontend" render="Label" position="255,45" zPosition="2" size="130,125" font="Regular; 35" halign="center" valign="center" transparent="1">
       <convert type="FrontendInfo">SNRdB</convert>
     </widget>
     <eLabel name="snr" text="SNR:" position="455,45" size="100,35" font="Regular; 30" halign="right" transparent="1" />
-    <widget source="Frontend" render="Progress" position="565,55" size="278,30" pixmap="skin_default/bar_snr.png" borderColor="uncccccc">
+    <widget source="Frontend" render="Progress" position="565,55" size="278,30" foregroundColor="#8878ff" backgroundColor="#292a33" borderColor="#393a45">
       <convert type="FrontendInfo">SNR</convert>
     </widget>
     <widget source="Frontend" render="Label" position="850,45" size="80,35" font="Regular; 26">
@@ -1934,23 +1934,23 @@ class SignalFinderMultistream(ConfigListScreen, Screen):
       <convert type="ConditionalShowHide">Invert</convert>
     </widget>
     <eLabel name="agc" text="AGC:" position="455,90" size="100,35" font="Regular; 30" halign="right" transparent="1" />
-    <widget source="Frontend" render="Progress" position="565,100" size="278,30" pixmap="skin_default/bar_snr.png" borderColor="uncccccc">
+    <widget source="Frontend" render="Progress" position="565,100" size="278,30" foregroundColor="#21c99a" backgroundColor="#292a33" borderColor="#393a45">
       <convert type="FrontendInfo">AGC</convert>
     </widget>
     <widget source="Frontend" render="Label" position="850,90" size="80,35" font="Regular; 26">
       <convert type="FrontendInfo">AGC</convert>
     </widget>
     <eLabel name="ber" text="BER:" position="455,135" size="100,35" font="Regular; 30" halign="right" transparent="1" />
-    <widget source="Frontend" render="Progress" position="565,145" size="278,30" pixmap="skin_default/bar_ber.png" borderColor="uncccccc">
+    <widget source="Frontend" render="Progress" position="565,145" size="278,30" foregroundColor="#8878ff" backgroundColor="#292a33" borderColor="#393a45">
       <convert type="FrontendInfo">BER</convert>
     </widget>
     <widget source="Frontend" render="Label" position="850,135" size="80,35" font="Regular; 26">
       <convert type="FrontendInfo">BER</convert>
     </widget>
-    <widget name="config" position="20,195" size="970,550" scrollbarMode="showOnDemand" transparent="1" itemHeight="50" font="Regular; 38" />
-    <widget name="introduction" position="20,763" size="970,48" font="Regular; 36" halign="center" foregroundColor="#f8f711" valign="center" />
-    <widget name="Cancel" position="85,830" size="250,38" foregroundColor="#ff2525" zPosition="1" transparent="1" font="Regular; 28" halign="center" />
-    <widget name="Scan" position="710,830" size="250,38" foregroundColor="green" zPosition="1" transparent="1" font="Regular; 28" halign="center" />
+    <widget name="config" position="20,195" size="970,550" backgroundColor="#ff15161c" foregroundColor="#d8d9e2" selectionBackgroundColor="#353544" selectionForegroundColor="#ffffff" scrollbarMode="showOnDemand" transparent="1" itemHeight="50" font="Regular; 38" />
+    <widget name="introduction" position="20,763" size="970,48" font="Regular; 36" halign="center" foregroundColor="#a5a7b3" valign="center" />
+    <widget name="Cancel" position="85,830" size="250,38" foregroundColor="#a5a7b3" zPosition="1" transparent="1" font="Regular; 28" halign="center" />
+    <widget name="Scan" position="710,830" size="250,38" foregroundColor="#8878ff" zPosition="1" transparent="1" font="Regular; 28" halign="center" />
   </screen>"""
 
 	def __init__(self, session):
@@ -3132,61 +3132,61 @@ class SignalFinderMultistream(ConfigListScreen, Screen):
 class SignalFinder(ConfigListScreen, Screen):
 	if isHD():
 		skin = """
-			<screen position="center,center" size="1200,640" title="Signal finder" >
-				<widget name="pos" position="10,10" size="210,25" font="Regular;22" halign="right" transparent="1" />
-				<widget name="status" position="230,10" size="370,25" font="Regular;22" halign="left" foregroundColor="#f8f711" transparent="1" />
-				<widget source="Frontend" render="Progress" pixmap="/usr/lib/enigma2/python/Plugins/SystemPlugins/Signalfinder/image/bar_big.png" position="140,40" size="1000,50" borderColor="#00808888">
+			<screen position="center,center" size="1200,640" title="Signal finder" backgroundColor="#ff0c0d12" foregroundColor="#d8d9e2">
+				<widget name="pos" position="10,10" size="210,25" font="Regular;22" halign="right" foregroundColor="#a5a7b3" transparent="1" />
+				<widget name="status" position="230,10" size="370,25" font="Regular;22" halign="left" foregroundColor="#9698a5" transparent="1" />
+				<widget source="Frontend" render="Progress" position="140,40" size="1000,50" foregroundColor="#8878ff" backgroundColor="#292a33" borderColor="#393a45">
 					<convert type="FrontendInfo">SNR</convert>
 				</widget>
-				<eLabel text="SNR:" position="145,50" size="100,35" backgroundColor="#00666666" transparent="1" font="Regular;35" />
-				<widget source="Frontend" render="Label" position="910,50" size="225,35" halign="right" transparent="1" font="Regular;35">
+				<eLabel text="SNR:" position="145,50" size="100,35" foregroundColor="#a5a7b3" transparent="1" font="Regular;35" />
+				<widget source="Frontend" render="Label" position="910,50" size="225,35" halign="right" foregroundColor="#e2e3eb" transparent="1" font="Regular;35">
 					<convert type="FrontendInfo">SNR</convert>
 				</widget>
-				<widget source="Frontend" render="Progress" pixmap="/usr/lib/enigma2/python/Plugins/SystemPlugins/Signalfinder/image/bar_agc.png" position="140,100" size="1000,50" borderColor="#00808888">
+				<widget source="Frontend" render="Progress" position="140,100" size="1000,50" foregroundColor="#8878ff" backgroundColor="#292a33" borderColor="#393a45">
 					<convert type="FrontendInfo">AGC</convert>
 				</widget>
-				<eLabel text="AGC:" position="145,110" size="100,35" backgroundColor="#00666666" transparent="1" font="Regular;35" />
-				<widget source="Frontend" render="Label" position="910,110" size="225,35" halign="right" transparent="1" font="Regular;35">
+				<eLabel text="AGC:" position="145,110" size="100,35" foregroundColor="#a5a7b3" transparent="1" font="Regular;35" />
+				<widget source="Frontend" render="Label" position="910,110" size="225,35" halign="right" foregroundColor="#e2e3eb" transparent="1" font="Regular;35">
 					<convert type="FrontendInfo">AGC</convert>
 				</widget>
-				<widget source="Frontend" render="Progress" pixmap="/usr/lib/enigma2/python/Plugins/SystemPlugins/Signalfinder/image/bar_ber.png" position="140,160" size="1000,50" borderColor="#00808888">
+				<widget source="Frontend" render="Progress" position="140,160" size="1000,50" foregroundColor="#8878ff" backgroundColor="#292a33" borderColor="#393a45">
 					<convert type="FrontendInfo">BER</convert>
 				</widget>
-				<eLabel text="BER:" position="145,170" size="100,35" backgroundColor="#00666666"  transparent="1" font="Regular;35" />
-				<widget source="Frontend" render="Label" position="910,170" size="225,35" halign="right" transparent="1" font="Regular;35">
+				<eLabel text="BER:" position="145,170" size="100,35" foregroundColor="#a5a7b3" transparent="1" font="Regular;35" />
+				<widget source="Frontend" render="Label" position="910,170" size="225,35" halign="right" foregroundColor="#e2e3eb" transparent="1" font="Regular;35">
 					<convert type="FrontendInfo">BER</convert>
 				</widget>
-				<eLabel text="SNR:" position="140,225" size="120,20" backgroundColor="#00666666" transparent="1" zPosition="5" font="Regular;18" />
-				<widget source="Frontend" render="Label" position="140,245" size="310,75" font="Regular;72" halign="left" backgroundColor="#00666666" transparent="1">
+				<eLabel text="SNR:" position="140,225" size="120,20" foregroundColor="#a5a7b3" backgroundColor="#ff17181f" transparent="1" zPosition="5" font="Regular;18" />
+				<widget source="Frontend" render="Label" position="140,245" size="310,75" font="Regular;72" halign="left" foregroundColor="#e2e3eb" backgroundColor="#ff17181f" transparent="1">
 					<convert type="FrontendInfo">SNRdB</convert>
 				</widget>
-				<eLabel text="AGC:" position="140,325" size="120,20" backgroundColor="#00666666" transparent="1" zPosition="5" font="Regular;18" />
-				<widget source="Frontend" render="Label" position="140,345" size="310,75" backgroundColor="#00666666" transparent="1" font="Regular;72" halign="left">
+				<eLabel text="AGC:" position="140,325" size="120,20" foregroundColor="#a5a7b3" backgroundColor="#ff17181f" transparent="1" zPosition="5" font="Regular;18" />
+				<widget source="Frontend" render="Label" position="140,345" size="310,75" foregroundColor="#e2e3eb" backgroundColor="#ff17181f" transparent="1" font="Regular;72" halign="left">
 					<convert type="FrontendInfo">AGC</convert>
 				</widget>
-				<eLabel text="BER:" position="140,425" size="120,20" backgroundColor="#00666666" transparent="1" zPosition="5" font="Regular;18" />
-				<widget source="Frontend" render="Label" position="140,445" size="310,75" font="Regular;72" halign="left" backgroundColor="#00666666" transparent="1">
+				<eLabel text="BER:" position="140,425" size="120,20" foregroundColor="#a5a7b3" backgroundColor="#ff17181f" transparent="1" zPosition="5" font="Regular;18" />
+				<widget source="Frontend" render="Label" position="140,445" size="310,75" font="Regular;72" halign="left" foregroundColor="#e2e3eb" backgroundColor="#ff17181f" transparent="1">
 					<convert type="FrontendInfo">BER</convert>
 				</widget>
-				<widget text="LOCK" source="Frontend" render="FixedLabel" position="140,525" size="310,90" font="Regular;72" halign="left" foregroundColor="#00389416" backgroundColor="#00666666" transparent="1" >
+				<widget text="LOCK" source="Frontend" render="FixedLabel" position="140,525" size="310,90" font="Regular;72" halign="left" foregroundColor="#21c99a" backgroundColor="#ff17181f" transparent="1" >
 					<convert type="FrontendInfo">LOCK</convert>
 					<convert type="ConditionalShowHide" />
 				</widget>
-				<widget name="config" position="420,225" size="720,396" transparent="1" scrollbarMode="showOnDemand" itemHeight="36" font="Regular;24" />
-				<widget name="introduction" position="540,10" size="600,30"  zPosition="1" transparent="1" foregroundColor="#f8f711" font="Regular;22" />
-				<widget name="Cancel" position="200,610" size="250,28" foregroundColor="#00ff2525" zPosition="1" transparent="1" font="Regular;24" />
-				<widget name="Scan" position="750,610" size="250,28" foregroundColor="#00389416" zPosition="1" transparent="1" font="Regular;24" />
+				<widget name="config" position="420,225" size="720,396" backgroundColor="#ff15161c" foregroundColor="#d8d9e2" selectionBackgroundColor="#353544" selectionForegroundColor="#ffffff" scrollbarMode="showOnDemand" itemHeight="36" font="Regular;24" />
+				<widget name="introduction" position="540,10" size="600,30" zPosition="1" transparent="1" foregroundColor="#a5a7b3" font="Regular;22" />
+				<widget name="Cancel" position="200,610" size="250,28" foregroundColor="#a5a7b3" zPosition="1" transparent="1" font="Regular;24" />
+				<widget name="Scan" position="750,610" size="250,28" foregroundColor="#8878ff" zPosition="1" transparent="1" font="Regular;24" />
 			</screen>"""
 	else:
 		skin = """
-  <screen position="center,center" size="1020,900" title="Signal finder">
-    <widget name="pos" position="20,5" size="300,33" font="Regular; 26" halign="right" transparent="1" />
-    <widget name="status" position="325,5" size="650,33" font="Regular; 26" halign="left" foregroundColor="#f8f711" transparent="1" />
+  <screen position="center,center" size="1020,900" title="Signal finder" backgroundColor="#ff0c0d12" foregroundColor="#d8d9e2">
+    <widget name="pos" position="20,5" size="300,33" font="Regular; 26" halign="right" foregroundColor="#a5a7b3" transparent="1" />
+    <widget name="status" position="325,5" size="650,33" font="Regular; 26" halign="left" foregroundColor="#9698a5" transparent="1" />
     <widget source="Frontend" render="Label" position="255,45" zPosition="2" size="130,125" font="Regular; 35" halign="center" valign="center" transparent="1">
       <convert type="FrontendInfo">SNRdB</convert>
     </widget>
     <eLabel name="snr" text="SNR:" position="455,45" size="100,35" font="Regular; 30" halign="right" transparent="1" />
-    <widget source="Frontend" render="Progress" position="565,55" size="278,30" pixmap="skin_default/bar_snr.png" borderColor="uncccccc">
+    <widget source="Frontend" render="Progress" position="565,55" size="278,30" foregroundColor="#8878ff" backgroundColor="#292a33" borderColor="#393a45">
       <convert type="FrontendInfo">SNR</convert>
     </widget>
     <widget source="Frontend" render="Label" position="850,45" size="80,35" font="Regular; 26">
@@ -3202,23 +3202,23 @@ class SignalFinder(ConfigListScreen, Screen):
       <convert type="ConditionalShowHide">Invert</convert>
     </widget>
     <eLabel name="agc" text="AGC:" position="455,90" size="100,35" font="Regular; 30" halign="right" transparent="1" />
-    <widget source="Frontend" render="Progress" position="565,100" size="278,30" pixmap="skin_default/bar_snr.png" borderColor="uncccccc">
+    <widget source="Frontend" render="Progress" position="565,100" size="278,30" foregroundColor="#21c99a" backgroundColor="#292a33" borderColor="#393a45">
       <convert type="FrontendInfo">AGC</convert>
     </widget>
     <widget source="Frontend" render="Label" position="850,90" size="80,35" font="Regular; 26">
       <convert type="FrontendInfo">AGC</convert>
     </widget>
     <eLabel name="ber" text="BER:" position="455,135" size="100,35" font="Regular; 30" halign="right" transparent="1" />
-    <widget source="Frontend" render="Progress" position="565,145" size="278,30" pixmap="skin_default/bar_ber.png" borderColor="uncccccc">
+    <widget source="Frontend" render="Progress" position="565,145" size="278,30" foregroundColor="#8878ff" backgroundColor="#292a33" borderColor="#393a45">
       <convert type="FrontendInfo">BER</convert>
     </widget>
     <widget source="Frontend" render="Label" position="850,135" size="80,35" font="Regular; 26">
       <convert type="FrontendInfo">BER</convert>
     </widget>
-    <widget name="config" position="20,195" size="970,550" scrollbarMode="showOnDemand" transparent="1" itemHeight="50" font="Regular; 38" />
-    <widget name="introduction" position="20,763" size="970,48" font="Regular; 36" halign="center" foregroundColor="#f8f711" valign="center" />
-    <widget name="Cancel" position="85,830" size="250,38" foregroundColor="#ff2525" zPosition="1" transparent="1" font="Regular; 28" halign="center" />
-    <widget name="Scan" position="710,830" size="250,38" foregroundColor="green" zPosition="1" transparent="1" font="Regular; 28" halign="center" />
+    <widget name="config" position="20,195" size="970,550" backgroundColor="#ff15161c" foregroundColor="#d8d9e2" selectionBackgroundColor="#353544" selectionForegroundColor="#ffffff" scrollbarMode="showOnDemand" transparent="1" itemHeight="50" font="Regular; 38" />
+    <widget name="introduction" position="20,763" size="970,48" font="Regular; 36" halign="center" foregroundColor="#a5a7b3" valign="center" />
+    <widget name="Cancel" position="85,830" size="250,38" foregroundColor="#a5a7b3" zPosition="1" transparent="1" font="Regular; 28" halign="center" />
+    <widget name="Scan" position="710,830" size="250,38" foregroundColor="#8878ff" zPosition="1" transparent="1" font="Regular; 28" halign="center" />
   </screen>"""
 
 	def __init__(self, session):
