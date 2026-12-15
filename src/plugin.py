@@ -18,7 +18,6 @@ from Screens.ChoiceBox import ChoiceBox
 from Screens.ServiceScan import ServiceScan
 import os
 import re
-import re
 
 config.misc.direct_tuner = ConfigYesNo(False)
 config.misc.fix_unnamed_services = ConfigYesNo(False)
@@ -26,19 +25,23 @@ config.misc.fix_unnamed_services = ConfigYesNo(False)
 plugin_version = "3.2"
 
 def getKeepKeywords():
-    keywords = []
-    # Path to the text file in the plugin directory
-    keywords_file = os.path.join(os.path.dirname(__file__), "keep_keywords.txt")
-    if os.path.exists(keywords_file):
-        with open(keywords_file, "r") as f:
-            for line in f:
-                line = line.strip()
-                if line and not line.startswith("#"):
-                    keywords.append(line)
-    if not keywords:
-        # Defaults if file is empty or missing
-        keywords = ["feed", "sng", "enc", "dsng"]
-    return keywords
+	keywords = []
+	keywords_file = os.path.join(os.path.dirname(__file__), "keep_keywords.txt")
+	try:
+		with open(keywords_file, "r") as fd:
+			for line in fd:
+				line = line.strip()
+				if line and not line.startswith("#"):
+					try:
+						re.compile(line, re.IGNORECASE)
+						keywords.append(line)
+					except re.error as err:
+						print("[Signalfinder] Invalid keep keyword regex '%s': %s" % (line, err))
+	except (IOError, OSError) as err:
+		print("[Signalfinder] Failed to read keep keywords: %s" % err)
+	if not keywords:
+		keywords = ["feed", "sng", "enc", "dsng"]
+	return keywords
 
 def collectKeepServicesSnapshot(orb_filter=None):
 	# orb_filter is the integer orbital position (e.g. 192 for 19.2E, -70 for 7.0W)
@@ -48,7 +51,7 @@ def collectKeepServicesSnapshot(orb_filter=None):
 	try:
 		with open(lamedb_path, "r") as fd:
 			lines = fd.readlines()
-	except:
+	except (IOError, OSError):
 		return None
 
 	t_idx, t_end, s_idx, s_end = parseLamedb(lines)
@@ -59,10 +62,9 @@ def collectKeepServicesSnapshot(orb_filter=None):
 	relevant_tp_keys = set()
 	keep_transponders = {}
 	transponders_data = lines[t_idx + 1:t_end]
-	
-	idx = 0
-	while idx < len(transponders_data):
-		line = transponders_data[idx].strip()
+	transponders, _signatures = parseTransponderBlocks(transponders_data)
+
+	for line, block in transponders.items():
 		parts = line.split(":")
 		if len(parts) >= 3:
 			try:
@@ -71,13 +73,13 @@ def collectKeepServicesSnapshot(orb_filter=None):
 				tp_orb = ns_val >> 16
 				if tp_orb > 1800: # Handle West positions
 					tp_orb -= 3600
-					
+
 				# Only snapshot if it matches our current satellite filter
 				if orb_filter is None or int(tp_orb) == int(orb_filter):
-					keep_transponders[line] = [transponders_data[idx], transponders_data[idx+1], transponders_data[idx+2]]
+					keep_transponders[line] = list(block)
 					relevant_tp_keys.add(line)
-			except: pass
-		idx += 3
+			except (TypeError, ValueError, IndexError):
+				continue
 
 	keep_services = []
 	services_data = lines[s_idx + 1:s_end]
@@ -101,7 +103,7 @@ def getDesktopSize():
 
 def isHD():
 	desktopSize = getDesktopSize()
-	return desktopSize[0] == 1280
+	return desktopSize[0] >= 1280
 
 multistream = hasattr(eDVBFrontendParametersSatellite, "PLS_Root")
 t2mi = hasattr(eDVBFrontendParametersSatellite, "No_T2MI_PLP_Id") and hasattr(eDVBFrontendParametersSatellite, "T2MI_Default_Pid")
@@ -148,7 +150,8 @@ def normalizeFeedNamespacesInLamedb():
 		if len(parts) == 3:
 			ns = parts[0]
 			try:
-				orb = int(ns, 16) & 0xFFFF
+				orb = int(ns, 16) >> 16
+				orb = normalizeOrbitalPosition(orb)
 			except Exception:
 				continue
 			namespace_count.setdefault(orb, {})
@@ -170,7 +173,8 @@ def normalizeFeedNamespacesInLamedb():
 				tsid = ref_tokens[4]
 				onid = ref_tokens[5]
 				try:
-					orb = int(ns, 16) & 0xFFFF
+					orb = int(ns, 16) >> 16
+					orb = normalizeOrbitalPosition(orb)
 				except Exception:
 					idx += 3
 					continue
@@ -374,13 +378,14 @@ def appendSnapshotServicesToLamedb(snapshot):
 	for s_block in snapshot.get("services", []):
 		old_tp = getTpKeyFromServiceRef(s_block[0])
 		target_tp = tp_key_map.get(old_tp, old_tp)
-		
+
 		ref_line = s_block[0]
 		if old_tp != target_tp:
 			ref_line = replaceServiceRefTpKey(ref_line, target_tp)
-		
+
 		if ref_line.strip() not in existing_refs:
 			new_service_blocks.extend([ref_line, s_block[1], s_block[2]])
+			existing_refs.add(ref_line.strip())
 
 	# 4. Write back to lamedb and reload
 	if new_tp_blocks or new_service_blocks:
@@ -551,7 +556,7 @@ class TranspondersList(Screen):
 			self.setup_title = _("Transponders list")
 		self["menu"] = MenuList(self.list)
 		self["introduction"] = Label(_("Press OK to toggle the selection"))
-		self["actions"] = ActionMap(["OkCancelActions"], {"ok": self.run, "cancel": self.cansel}, -1)
+		self["actions"] = ActionMap(["OkCancelActions"], {"ok": self.run, "cancel": self.cancel}, -1)
 		self.onLayoutFinish.append(self.setCustomTitle)
 
 	def setCustomTitle(self):
@@ -565,7 +570,7 @@ class TranspondersList(Screen):
 		except:
 			pass
 
-	def cansel(self):
+	def cancel(self):
 		self.close(None)
 
 
@@ -612,7 +617,7 @@ class SignalFinderMultistreamT2MI(ConfigListScreen, Screen):
 					<convert type="FrontendInfo">LOCK</convert>
 					<convert type="ConditionalShowHide" />
 				</widget>
-				<widget name="config" position="420,225" size="720,396" transparent="1" scrollbarMode="showOnDemand" />
+				<widget name="config" position="420,225" size="720,396" transparent="1" scrollbarMode="showOnDemand" itemHeight="36" font="Regular;24" />
 				<widget name="introduction" position="540,10" size="600,30"  zPosition="1" transparent="1" foregroundColor="#f8f711" font="Regular;22" />
 				<widget name="Cancel" position="200,610" size="250,28" foregroundColor="#00ff2525" zPosition="1" transparent="1" font="Regular;24" />
 				<widget name="Scan" position="750,610" size="250,28" foregroundColor="#00389416" zPosition="1" transparent="1" font="Regular;24" />
@@ -888,7 +893,7 @@ class SignalFinderMultistreamT2MI(ConfigListScreen, Screen):
 		self["introduction"].setText("")
 		cur = self["config"].getCurrent()
 		if self.scan_type.value == "predefined_transponder" and self.transpondersEntry is not None and cur == self.transpondersEntry and not self.scan_nims.value == "":
-			self["introduction"].setText(_("Left, right or press OK to select transporder."))
+			self["introduction"].setText(_("Left, right or press OK to select transponder."))
 		elif not self.scan_nims.value == "":
 			self["introduction"].setText(_("Press button OK to start the scan."))
 		else:
@@ -899,9 +904,9 @@ class SignalFinderMultistreamT2MI(ConfigListScreen, Screen):
 		if not self.frontend or not len(self.tpslist):
 			return
 		stop = False
-		dict = {}
-		self.frontend.getFrontendStatus(dict)
-		state = dict.get("tuner_state")
+		status = {}
+		self.frontend.getFrontendStatus(status)
+		state = status.get("tuner_state")
 		if state == "TUNING":
 			self.tuneTimer.start(100, True)
 		else:
@@ -1899,7 +1904,7 @@ class SignalFinderMultistream(ConfigListScreen, Screen):
 					<convert type="FrontendInfo">LOCK</convert>
 					<convert type="ConditionalShowHide" />
 				</widget>
-				<widget name="config" position="420,225" size="720,396" transparent="1" scrollbarMode="showOnDemand" />
+				<widget name="config" position="420,225" size="720,396" transparent="1" scrollbarMode="showOnDemand" itemHeight="36" font="Regular;24" />
 				<widget name="introduction" position="540,10" size="600,30"  zPosition="1" transparent="1" foregroundColor="#f8f711" font="Regular;22" />
 				<widget name="Cancel" position="200,610" size="250,28" foregroundColor="#00ff2525" zPosition="1" transparent="1" font="Regular;24" />
 				<widget name="Scan" position="750,610" size="250,28" foregroundColor="#00389416" zPosition="1" transparent="1" font="Regular;24" />
@@ -2175,7 +2180,7 @@ class SignalFinderMultistream(ConfigListScreen, Screen):
 		self["introduction"].setText("")
 		cur = self["config"].getCurrent()
 		if self.scan_type.value == "predefined_transponder" and self.transpondersEntry is not None and cur == self.transpondersEntry and not self.scan_nims.value == "":
-			self["introduction"].setText(_("Left, right or press OK to select transporder."))
+			self["introduction"].setText(_("Left, right or press OK to select transponder."))
 		elif not self.scan_nims.value == "":
 			self["introduction"].setText(_("Press button OK to start the scan."))
 		else:
@@ -2186,9 +2191,9 @@ class SignalFinderMultistream(ConfigListScreen, Screen):
 		if not self.frontend or not len(self.tpslist):
 			return
 		stop = False
-		dict = {}
-		self.frontend.getFrontendStatus(dict)
-		state = dict.get("tuner_state")
+		status = {}
+		self.frontend.getFrontendStatus(status)
+		state = status.get("tuner_state")
 		if state == "TUNING":
 			self.tuneTimer.start(100, True)
 		else:
@@ -3167,7 +3172,7 @@ class SignalFinder(ConfigListScreen, Screen):
 					<convert type="FrontendInfo">LOCK</convert>
 					<convert type="ConditionalShowHide" />
 				</widget>
-				<widget name="config" position="420,225" size="720,396" transparent="1" scrollbarMode="showOnDemand" />
+				<widget name="config" position="420,225" size="720,396" transparent="1" scrollbarMode="showOnDemand" itemHeight="36" font="Regular;24" />
 				<widget name="introduction" position="540,10" size="600,30"  zPosition="1" transparent="1" foregroundColor="#f8f711" font="Regular;22" />
 				<widget name="Cancel" position="200,610" size="250,28" foregroundColor="#00ff2525" zPosition="1" transparent="1" font="Regular;24" />
 				<widget name="Scan" position="750,610" size="250,28" foregroundColor="#00389416" zPosition="1" transparent="1" font="Regular;24" />
@@ -3435,7 +3440,7 @@ class SignalFinder(ConfigListScreen, Screen):
 		self["introduction"].setText("")
 		cur = self["config"].getCurrent()
 		if self.scan_type.value == "predefined_transponder" and self.transpondersEntry is not None and cur == self.transpondersEntry and not self.scan_nims.value == "":
-			self["introduction"].setText(_("Left, right or press OK to select transporder."))
+			self["introduction"].setText(_("Left, right or press OK to select transponder."))
 		elif not self.scan_nims.value == "":
 			self["introduction"].setText(_("Press button OK to start the scan."))
 		else:
@@ -3446,9 +3451,9 @@ class SignalFinder(ConfigListScreen, Screen):
 		if not self.frontend or not len(self.tpslist):
 			return
 		stop = False
-		dict = {}
-		self.frontend.getFrontendStatus(dict)
-		state = dict.get("tuner_state")
+		status = {}
+		self.frontend.getFrontendStatus(status)
+		state = status.get("tuner_state")
 		if state == "TUNING":
 			self.tuneTimer.start(100, True)
 		else:
